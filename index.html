@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Wassper -->
+    <div class="relative w-full h-screen flex justify-center items-center p-2">
+        <!-- Content -->
+        <div id="contentBox"
+            class="w-full md:w-2xl h-full bg-gray-50 flex flex-col gap-2 sm:gap-4 border border-gray-200 rounded-2xl p-2 sm:p-4">
+
+            <div class="flex-1 w-full flex flex-col gap-2 sm:gap-4 overflow-hidden">
+
+                <!-- Logo + night mode -->
+                <div class="flex justify-between">
+                    <h1 class="text-xl font-bold tracking-wider">ToDo-List</h1>
+                    <!-- <button class="text-lg cursor-pointer"><i class="fa-solid fa-moon"></i></button> -->
+                </div>
+
+                <!-- Task input + add button -->
+                <div class="flex gap-2 sm:gap-4 pb-2 sm:pb-4 border-b border-gray-300">
+                    <input id="addTask"
+                        class="w-full px-2 py-1 sm:px-4 sm:py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-gray-400 duration-500"
+                        type="text" placeholder="Add Task">
+
+                    <button onclick="addTaskBtn()"
+                        class="text-white px-5 py-1 sm:px-8 sm:py-2 bg-gray-950 rounded-lg cursor-pointer">Add</button>
+                </div>
+
+                <ul id="ul" class="h-full flex flex-col gap-2 sm:gap-4 overflow-y-scroll scrollBar"></ul>
+            </div>
+        </div>
+        <div id="overlay" class="fixed inset-0 bg-black/50 z-10 hidden"></div>
+        <div id="changeTaskBox"
+            class="absolute w-72 bg-white border border-gray-200 rounded-lg p-4 shadow-md hidden z-40">
+            <h1 class="font-medium text-xl text-center mb-4">Modify Task</h1>
+            <div class="grid grid-cols-2 gap-4">
+                <input id="modifyInput" type="text"
+                    class="col-span-2 px-2 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-gray-400 duration-500">
+                <button onclick="cancel()"
+                    class="px-4 py-2 bg-gray-200 rounded-lg font-medium cursor-pointer">Cancel</button>
+                <button onclick="save()"
+                    class="px-4 py-2 bg-orange-500 rounded-lg text-white font-medium cursor-pointer">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
