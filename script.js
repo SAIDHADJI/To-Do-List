@@ -3,15 +3,17 @@ const changeTaskBox = document.getElementById("changeTaskBox");
 const contentBox = document.getElementById("contentBox");
 const modifyInput = document.getElementById("modifyInput");
 const overlay = document.getElementById("overlay");
-
+const addTaskBtn = document.getElementById("addTaskBtn");
+const cancel = document.getElementById("cancel");
+const save = document.getElementById("save");
+let input = document.getElementById("addTask");
 let currentLi = null;
 
 // Load todos from localStorage
 let todos = JSON.parse(localStorage.getItem("todos")) || [];
-todos.forEach(todo => addTaskToDOM(todo));
+todos.forEach((todo) => addTaskToDOM(todo));
 
-function addTaskBtn() {
-  let input = document.getElementById("addTask");
+addTaskBtn.addEventListener("click", () => {
   let inputValue = input.value.trim();
   if (inputValue === "") return;
 
@@ -20,8 +22,9 @@ function addTaskBtn() {
   localStorage.setItem("todos", JSON.stringify(todos));
 
   addTaskToDOM(todo);
+  translatePage(language.textContent === "English" ? "en" : "ar");
   input.value = "";
-}
+});
 
 function addTaskToDOM(todo) {
   const taskBox = document.createElement("div");
@@ -29,8 +32,14 @@ function addTaskToDOM(todo) {
   const hr = document.createElement("hr");
   const divBtns = document.createElement("div");
   const validBtn = document.createElement("button");
+  validBtn.setAttribute("data-translate", "valid");
+  const doneIcone = document.createElement("i");
   const modifyBtn = document.createElement("button");
+  modifyBtn.setAttribute("data-translate", "modify");
+  const modifyIcone = document.createElement("i");
   const deleteBtn = document.createElement("button");
+  deleteBtn.setAttribute("data-translate", "delete");
+  const deleteIcone = document.createElement("i");
 
   taskBox.className =
     "flex flex-col gap-2 p-2 sm:mr-1 bg-white border border-gray-200 rounded-lg";
@@ -38,15 +47,18 @@ function addTaskToDOM(todo) {
   hr.className = "text-gray-200";
   divBtns.className = "space-x-2 sm:space-x-4";
   validBtn.className =
-    "px-4 sm:px-6 py-1 bg-green-500 rounded-md text-sm text-white font-medium cursor-pointer";
+    "w-8 h-8 bg-green-500 rounded-full text-sm text-white font-medium cursor-pointer";
+  doneIcone.className = "fa-solid fa-check";
   modifyBtn.className =
-    "px-4 sm:px-6 py-1 bg-orange-500 rounded-md text-sm text-white font-medium cursor-pointer";
+    "w-8 h-8 bg-orange-500 rounded-full text-sm text-white font-medium cursor-pointer";
+  modifyIcone.className = "fa-solid fa-pencil";
   deleteBtn.className =
-    "px-4 sm:px-6 py-1 bg-red-500 rounded-md text-sm text-white font-medium cursor-pointer";
+    "w-8 h-8 bg-red-500 rounded-full text-sm text-white font-medium cursor-pointer";
+  deleteIcone.className = "fa-solid fa-trash-can";
 
-  validBtn.textContent = "Valid";
-  modifyBtn.textContent = "Modify";
-  deleteBtn.textContent = "Delete";
+  // validBtn.textContent = "Done";
+  // modifyBtn.textContent = "Edit";
+  // deleteBtn.textContent = "Delete";
 
   li.textContent = todo.text;
   if (todo.done) {
@@ -61,15 +73,17 @@ function addTaskToDOM(todo) {
   taskBox.appendChild(hr);
   taskBox.appendChild(divBtns);
   divBtns.appendChild(validBtn);
+  validBtn.appendChild(doneIcone);
   divBtns.appendChild(modifyBtn);
+  modifyBtn.appendChild(modifyIcone);
   divBtns.appendChild(deleteBtn);
+  deleteBtn.appendChild(deleteIcone);
 
   taskBox.dataset.id = todo.id;
 
   validBtn.addEventListener("click", () => {
     li.classList.toggle("line-through");
     li.classList.toggle("text-gray-500");
-    taskBox.classList.toggle("opacity-50");
     modifyBtn.classList.toggle("hidden");
     deleteBtn.classList.toggle("hidden");
 
@@ -94,7 +108,7 @@ function addTaskToDOM(todo) {
   });
 }
 
-function save() {
+save.addEventListener("click", () => {
   if (currentLi) {
     const taskBox = currentLi.parentElement;
     const id = Number(taskBox.dataset.id);
@@ -112,10 +126,66 @@ function save() {
     overlay.classList.add("hidden");
     currentLi = null;
   }
-}
+});
 
-function cancel() {
+cancel.addEventListener("click", () => {
   contentBox.classList.remove("blur-sm");
   changeTaskBox.classList.add("hidden");
   overlay.classList.add("hidden");
+});
+
+// Translation
+import translations from "./translations.js";
+
+const language = document.getElementById("language");
+const languages = document.getElementById("languages");
+const en = document.getElementById("en");
+const ar = document.getElementById("ar");
+
+function applyLanguage(lang) {
+  const allElements = document.querySelectorAll("[data-translate]");
+
+  allElements.forEach((el) => {
+    const key = el.getAttribute("data-translate");
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  document.dir = lang === "ar" ? "rtl" : "ltr";
+
+  const placeholder = document.getElementById("addTask");
+  placeholder.placeholder = lang === "ar" ? "أضف مهمة" : "Add Task";
+
+  language.textContent = lang === "ar" ? "العربية" : "English"
 }
+
+function translatePage(lang) {
+  localStorage.setItem("language", lang);
+  applyLanguage(lang);
+}
+
+
+window.onload = () => {
+  const saveLang = localStorage.getItem("language");
+
+  if (saveLang) {
+    applyLanguage(saveLang);
+  } else {
+    applyLanguage("en");
+  }
+}
+
+language.addEventListener("click", () => {
+  languages.classList.toggle("hidden");
+});
+
+en.addEventListener("click", () => {
+  translatePage("en");
+  languages.classList.add("hidden");
+});
+
+ar.addEventListener("click", () => {
+  translatePage("ar");
+  languages.classList.add("hidden");
+});

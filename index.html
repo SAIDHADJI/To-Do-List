@@ -18,9 +18,15 @@
             <div class="flex-1 w-full flex flex-col gap-2 sm:gap-4 overflow-hidden">
 
                 <!-- Logo + night mode -->
-                <div class="flex justify-between">
-                    <h1 class="text-xl font-bold tracking-wider">ToDo-List</h1>
-                    <!-- <button class="text-lg cursor-pointer"><i class="fa-solid fa-moon"></i></button> -->
+                <div class="flex justify-between items-center">
+                    <h1 data-translate="todo_title" class="text-xl font-bold tracking-wider">ToDo-List</h1>
+                    <div class="relative flex flex-col items-center ml-5 mr-5">
+                        <span data-translate="english" id="language" class="cursor-pointer">English</span>
+                        <div id="languages" class="absolute z-50 flex flex-col gap-1 bg-white border border-gray-200 rounded-lg p-1 mt-6 hidden">
+                            <button data-translate="english" id="en" class="hover:bg-gray-200 duration-500 p-1 rounded-md cursor-pointer">English</button>
+                            <button data-translate="arabic" id="ar" class="hover:bg-gray-200 duration-500 p-1 rounded-md cursor-pointer">Arabic</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Task input + add button -->
@@ -29,7 +35,7 @@
                         class="w-full px-2 py-1 sm:px-4 sm:py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-gray-400 duration-500"
                         type="text" placeholder="Add Task">
 
-                    <button onclick="addTaskBtn()"
+                    <button data-translate="add" id="addTaskBtn"
                         class="text-white px-5 py-1 sm:px-8 sm:py-2 bg-gray-950 rounded-lg cursor-pointer">Add</button>
                 </div>
 
@@ -39,19 +45,19 @@
         <div id="overlay" class="fixed inset-0 bg-black/50 z-10 hidden"></div>
         <div id="changeTaskBox"
             class="absolute w-72 bg-white border border-gray-200 rounded-lg p-4 shadow-md hidden z-40">
-            <h1 class="font-medium text-xl text-center mb-4">Modify Task</h1>
+            <h1 data-translate="modify_task" class="font-medium text-xl text-center mb-4">Modify Task</h1>
             <div class="grid grid-cols-2 gap-4">
                 <input id="modifyInput" type="text"
                     class="col-span-2 px-2 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-gray-400 duration-500">
-                <button onclick="cancel()"
+                <button data-translate="cancel" id="cancel"
                     class="px-4 py-2 bg-gray-200 rounded-lg font-medium cursor-pointer">Cancel</button>
-                <button onclick="save()"
+                <button data-translate="save" id="save"
                     class="px-4 py-2 bg-orange-500 rounded-lg text-white font-medium cursor-pointer">Save</button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 
 </html>

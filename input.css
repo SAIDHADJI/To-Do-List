@@ -14,8 +14,14 @@
   background-color: #d1d5dc;
 }
 
+.select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
 @media screen and (max-width: 640px) {
   .scrollBar::-webkit-scrollbar {
     display: none;
   }
 }
+
